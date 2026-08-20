@@ -1,0 +1,2 @@
+import { InnerPage, SectionHeading, Faq, CTA } from '@/components/site'
+export default function Page(){return <InnerPage eyebrow="Preguntas frecuentes" title="Las preguntas correctas abren mejores caminos." intro="Encuentra respuestas sobre nuestra forma de trabajar y los servicios de Avantage Group."><section className="inner-section"><div className="shell two-col"><SectionHeading eyebrow="Respuestas claras" title="Lo esencial antes de comenzar."/><Faq/></div></section><CTA/></InnerPage>}
