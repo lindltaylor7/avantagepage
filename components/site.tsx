@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { Service } from '@/lib/content'
 
 const whatsapp = 'https://wa.me/51999999999?text=Hola%20Avantage%20Group,%20quisiera%20asesor%C3%ADa.'
@@ -53,8 +53,19 @@ export function Logo({
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
-    <header className="site-header">
+    <header className={scrolled ? 'site-header scrolled' : 'site-header'}>
       <div className="shell header-inner">
         <Logo />
         <nav className={open ? 'nav open' : 'nav'} aria-label="Navegación principal">
@@ -121,6 +132,41 @@ export function SectionHeading({
   )
 }
 
+export function WhatsAppButton({
+  href = whatsapp,
+  message = '¿Necesitas asesoría?',
+}: {
+  href?: string
+  message?: string
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="whatsapp-float"
+      aria-label="Contactar por WhatsApp"
+    >
+      <span className="whatsapp-tooltip">
+        <span className="whatsapp-status-dot" />
+        {message}
+      </span>
+      <div className="whatsapp-icon-wrap">
+        <span className="whatsapp-pulse" aria-hidden="true" />
+        <svg
+          className="whatsapp-svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M17.472 14.382c-.301-.15-1.78-.878-2.056-.978-.276-.1-.476-.15-.676.15-.2.301-.776.978-.952 1.179-.176.2-.352.226-.653.076-.301-.15-1.272-.469-2.423-1.496-.895-.798-1.5-1.784-1.676-2.085-.176-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.176.2-.301.301-.501.1-.2.05-.376-.025-.526-.075-.15-.676-1.63-.927-2.232-.244-.587-.493-.507-.677-.516-.175-.008-.376-.01-.577-.01-.2 0-.526.075-.802.376-.276.301-1.053 1.028-1.053 2.508 0 1.48 1.078 2.909 1.229 3.11.15.2 2.122 3.24 5.14 4.542.718.31 1.279.495 1.716.634.722.23 1.379.197 1.9.12.58-.087 1.78-.727 2.03-1.43.25-.703.25-1.305.176-1.43-.076-.126-.276-.201-.577-.352z" />
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.523 5.84L0 24l6.326-1.487C8.012 23.473 9.948 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.847 0-3.57-.506-5.05-1.385l-.362-.215-3.754.882.905-3.659-.236-.375C2.604 15.776 2 13.957 2 12 2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
+        </svg>
+      </div>
+    </a>
+  )
+}
+
 export function Footer() {
   return (
     <footer className="footer">
@@ -133,19 +179,19 @@ export function Footer() {
             Tecnología que escala.
           </p>
         </div>
-        <div>
+        <div className="footer-col">
           <p className="footer-label">Explora</p>
           <Link href="/tesis">Asesoría de tesis</Link>
           <Link href="/investigacion-academica">Investigación académica</Link>
           <Link href="/desarrollo-software">Desarrollo de software</Link>
         </div>
-        <div>
+        <div className="footer-col">
           <p className="footer-label">Compañía</p>
           <Link href="/nosotros">Nosotros</Link>
           <Link href="/portafolio">Portafolio</Link>
           <Link href="/contacto">Contacto</Link>
         </div>
-        <div>
+        <div className="footer-col">
           <p className="footer-label">Conversemos</p>
           <a href={whatsapp} target="_blank" rel="noopener noreferrer">
             WhatsApp
